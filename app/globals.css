@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(79, 216, 196, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid #4fd8c4;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Subtle barcode-bar pattern, used sparingly as a background texture */
+.bg-barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(79, 216, 196, 0.5) 0px,
+    rgba(79, 216, 196, 0.5) 1px,
+    transparent 1px,
+    transparent 3px,
+    rgba(79, 216, 196, 0.5) 3px,
+    rgba(79, 216, 196, 0.5) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
